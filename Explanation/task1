@@ -1,0 +1,13 @@
+#Check System Basic Infomation
+
+cat /etc/os-release   #check os-version
+df -h      	     #check disk size
+free -h 	    # check memory in human readable format
+
+#Git installation, clone and change branch name 
+
+apt install git 						 #install git version control
+
+git clone https://github.com/acemilyalcin/sample-node-project.git   #clone remote repo inot local
+
+git checkout -b dev  						 #create dev branch and switch into it

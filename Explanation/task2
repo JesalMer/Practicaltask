@@ -1,0 +1,15 @@
+#Docker 
+
+ curl -fsSL https://get.docker.com -o get-docker.sh
+ sudo sh get-docker.sh						#use official website referance to install docker 
+
+
+#use already crearted dockerfile to build image(that dockerfile is used very lighweight image,create app user,expose app on 3000 port)
+
+docker build -t image .             				#Build Docker image name is image using build cmd 
+docker images
+
+docker run -d --name web -p 80:3000 image			#Run container which is bind using -p, 80 is host port and 3000 is container port on which application is runing,which is accesible publicly
+
+
+

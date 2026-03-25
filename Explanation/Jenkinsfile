@@ -1,0 +1,21 @@
+pipeline{
+    agent any
+    stages{
+        stage("Clone Code"){
+            steps{
+                checkout scmGit(branches: [[name: '*/dev']], extensions: [], userRemoteConfigs: [[url: 'https://github.com/JesalMer/sample-node-project.git']])
+            }
+        }
+        stage('Build docker image'){
+            steps{
+                sh 'docker build -t image .'
+            }
+        }
+        stage('run container'){
+            steps{
+                sh 'docker rm -f web || true'
+                sh 'docker run -d --name web -p 80:3000 image'
+            }
+        }
+    }
+}
